@@ -60,3 +60,18 @@ branch gates and deployment triggers.
 For bounded implementation work, use the [Scoped contribution task form](.github/ISSUE_TEMPLATE/task.yml)
 to record the problem, scope, observable acceptance criteria and verification evidence.
 Existing issue forms remain available for their specific purposes.
+
+## Staging candidate
+
+The read-only release-candidate workflow verifies the exact commit on a push
+or manual run on `dev`. It uploads `candidate-<sha>-<run_id>-<run_attempt>`
+for 14 days. The SHA-256 in `candidate.json` covers the sibling
+`candidate.tar.gz`. Only `dist/` is public. Keep `functions/` beside it
+so the Pages preview middleware stays in place. The app lives under
+`/digital-romania-atlas/` with root headers and a redirect.
+
+After verification, run `bash scripts/package-candidate.sh <new-directory>`
+with the Actions repository, ref, SHA, run ID and attempt variables to test
+packaging on Linux with GNU tar and jq. Local samples have no release authority.
+The staging label is a requested gate. Verify the trusted run and digest
+independently before staging. This workflow never deploys or approves releases.
